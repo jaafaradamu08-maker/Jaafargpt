@@ -17,18 +17,12 @@
             --text2: #b0b0b0;
             --primary: #7C3AED;
             --primary2: #6D28D9;
-            --accent: #A78BFA;
             --border: #333;
             --user-bg: #2d1f5e;
             --ai-bg: #1a1a1a;
             --danger: #EF4444;
-            --success: #10B981;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             background: var(--bg);
@@ -45,7 +39,6 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            z-index: 100;
             flex-shrink: 0;
         }
         .logo {
@@ -54,12 +47,8 @@
             gap: 10px;
             font-weight: 700;
             font-size: 1.2rem;
-            color: var(--text);
         }
-        .logo i {
-            font-size: 1.5rem;
-            color: var(--primary);
-        }
+        .logo i { color: var(--primary); font-size: 1.5rem; }
         .nav-tabs {
             display: flex;
             gap: 4px;
@@ -74,25 +63,13 @@
             cursor: pointer;
             font-weight: 500;
             font-size: 0.85rem;
-            transition: all 0.2s;
             background: transparent;
             color: var(--text2);
             font-family: inherit;
-            white-space: nowrap;
         }
-        .nav-tab.active {
-            background: var(--primary);
-            color: white;
-        }
-        .panel {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .panel.hidden {
-            display: none;
-        }
+        .nav-tab.active { background: var(--primary); color: white; }
+        .panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .panel.hidden { display: none; }
         .chat-area {
             flex: 1;
             overflow-y: auto;
@@ -108,22 +85,11 @@
             animation: fadeIn 0.3s ease;
         }
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-        .message.ai {
-            align-self: flex-start;
-        }
+        .message.user { align-self: flex-end; flex-direction: row-reverse; }
+        .message.ai { align-self: flex-start; }
         .avatar {
             width: 36px;
             height: 36px;
@@ -134,34 +100,20 @@
             font-size: 1.1rem;
             flex-shrink: 0;
         }
-        .message.user .avatar {
-            background: var(--primary);
-            color: white;
-        }
-        .message.ai .avatar {
-            background: var(--surface2);
-            color: var(--primary);
-        }
+        .message.user .avatar { background: var(--primary); color: white; }
+        .message.ai .avatar { background: var(--surface2); color: var(--primary); }
         .msg-content {
             background: var(--ai-bg);
             padding: 12px 16px;
             border-radius: 16px;
             line-height: 1.6;
             font-size: 0.95rem;
-            position: relative;
             border: 1px solid var(--border);
             white-space: pre-wrap;
             word-wrap: break-word;
         }
-        .message.user .msg-content {
-            background: var(--user-bg);
-            border-color: var(--primary);
-        }
-        .msg-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 6px;
-        }
+        .message.user .msg-content { background: var(--user-bg); border-color: var(--primary); }
+        .msg-actions { display: flex; gap: 6px; margin-top: 6px; }
         .msg-actions button {
             background: none;
             border: none;
@@ -170,18 +122,10 @@
             padding: 4px 8px;
             border-radius: 4px;
             font-size: 0.75rem;
-            transition: all 0.2s;
             font-family: inherit;
         }
-        .msg-actions button:hover {
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .typing-indicator {
-            display: flex;
-            gap: 4px;
-            padding: 8px 0;
-        }
+        .msg-actions button:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+        .typing-indicator { display: flex; gap: 4px; padding: 8px 0; }
         .typing-indicator span {
             width: 8px;
             height: 8px;
@@ -189,21 +133,11 @@
             background: var(--text2);
             animation: bounce 1.4s infinite;
         }
-        .typing-indicator span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-        .typing-indicator span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
         @keyframes bounce {
-            0%,
-            80%,
-            100% {
-                transform: scale(0.6);
-            }
-            40% {
-                transform: scale(1);
-            }
+            0%,80%,100% { transform: scale(0.6); }
+            40% { transform: scale(1); }
         }
         .input-area {
             padding: 16px 20px;
@@ -211,6 +145,18 @@
             border-top: 1px solid var(--border);
             flex-shrink: 0;
         }
+        .suggestions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .suggestion-chip {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text2);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: inherit;
+        }
+        .suggestion-chip:hover { border-color: var(--primary); color: var(--text); }
         .input-wrapper {
             display: flex;
             gap: 10px;
@@ -218,11 +164,8 @@
             border-radius: 16px;
             padding: 8px 12px;
             border: 1px solid var(--border);
-            transition: border-color 0.2s;
         }
-        .input-wrapper:focus-within {
-            border-color: var(--primary);
-        }
+        .input-wrapper:focus-within { border-color: var(--primary); }
         .input-wrapper textarea {
             flex: 1;
             background: none;
@@ -236,9 +179,7 @@
             padding: 6px 0;
             line-height: 1.5;
         }
-        .input-wrapper textarea::placeholder {
-            color: #666;
-        }
+        .input-wrapper textarea::placeholder { color: #666; }
         .send-btn {
             background: var(--primary);
             border: none;
@@ -248,36 +189,10 @@
             border-radius: 50%;
             cursor: pointer;
             font-size: 1rem;
-            transition: all 0.2s;
             flex-shrink: 0;
         }
-        .send-btn:hover {
-            background: var(--primary2);
-        }
-        .send-btn:disabled {
-            opacity: 0.4;
-        }
-        .suggestions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-        }
-        .suggestion-chip {
-            padding: 8px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            background: var(--surface2);
-            color: var(--text2);
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .suggestion-chip:hover {
-            border-color: var(--primary);
-            color: var(--text);
-        }
+        .send-btn:hover { background: var(--primary2); }
+        .send-btn:disabled { opacity: 0.4; }
         .image-editor {
             padding: 30px 20px;
             flex: 1;
@@ -293,36 +208,16 @@
             padding: 50px 30px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s;
             width: 100%;
             max-width: 500px;
         }
-        .upload-zone:hover {
-            border-color: var(--primary);
-            background: rgba(124, 58, 237, 0.05);
-        }
-        .upload-zone i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-        .editor-workspace {
-            display: none;
-            width: 100%;
-            max-width: 900px;
-            gap: 20px;
-        }
-        .editor-workspace.active {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
+        .upload-zone:hover { border-color: var(--primary); background: rgba(124,58,237,0.05); }
+        .upload-zone i { font-size: 3rem; color: var(--primary); margin-bottom: 12px; }
+        .editor-workspace { display: none; width: 100%; max-width: 900px; gap: 20px; }
+        .editor-workspace.active { display: grid; grid-template-columns: 1fr 1fr; }
         @media (max-width: 700px) {
-            .editor-workspace.active {
-                grid-template-columns: 1fr;
-            }
-            .message {
-                max-width: 95%;
-            }
+            .editor-workspace.active { grid-template-columns: 1fr; }
+            .message { max-width: 95%; }
         }
         .editor-preview {
             border-radius: 12px;
@@ -334,27 +229,11 @@
             justify-content: center;
             background: var(--surface2);
         }
-        .editor-preview img {
-            max-width: 100%;
-            max-height: 400px;
-            object-fit: contain;
-        }
-        .editor-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .editor-controls label {
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: var(--text2);
-        }
-        .editor-controls input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary);
-        }
-        .editor-controls select,
-        .editor-controls input[type="text"] {
+        .editor-preview img { max-width: 100%; max-height: 400px; object-fit: contain; }
+        .editor-controls { display: flex; flex-direction: column; gap: 14px; }
+        .editor-controls label { font-weight: 600; font-size: 0.85rem; color: var(--text2); }
+        .editor-controls input[type="range"] { width: 100%; accent-color: var(--primary); }
+        .editor-controls select, .editor-controls input[type="text"] {
             width: 100%;
             padding: 10px;
             border-radius: 8px;
@@ -364,11 +243,7 @@
             font-family: inherit;
             font-size: 0.9rem;
         }
-        .btn-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-sm {
             padding: 10px 16px;
             border-radius: 8px;
@@ -376,24 +251,13 @@
             cursor: pointer;
             font-weight: 500;
             font-size: 0.85rem;
-            transition: all 0.2s;
             background: var(--surface2);
             color: var(--text);
             font-family: inherit;
         }
-        .btn-sm.primary {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-        .btn-sm.danger {
-            background: var(--danger);
-            border-color: var(--danger);
-            color: white;
-        }
-        .hidden {
-            display: none !important;
-        }
+        .btn-sm.primary { background: var(--primary); border-color: var(--primary); color: white; }
+        .btn-sm.danger { background: var(--danger); border-color: var(--danger); color: white; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -411,23 +275,24 @@
             <div class="message ai">
                 <div class="avatar"><i class="fas fa-robot"></i></div>
                 <div class="msg-content">👋 Hello! I'm <strong>JafarGPT</strong>, your free AI assistant.
-I can answer questions, tell stories, explain concepts, help with Islamic knowledge, and much more!
+I can answer questions, tell stories, write poems, explain concepts, help with Islamic knowledge, and much more!
 
-<strong>Try asking me:</strong>
-• "Tell me an Islamic story"
-• "Explain how computers work"
-• "Write a poem about hope"
-• "What is the meaning of life?"
-• "Give me study tips"
+<strong>Try asking me anything:</strong>
+• Tell me a joke
+• Write a poem about hope
+• Tell me an Islamic story
+• Give me study tips
+• Explain how computers work
+• What is the meaning of life?
 
 I'm fast, free, and ready to help! 🚀</div>
             </div>
         </div>
         <div class="input-area">
             <div class="suggestions" id="suggestions">
+                <button class="suggestion-chip" onclick="quickSend('Tell me a joke')">😂 Tell me a joke</button>
+                <button class="suggestion-chip" onclick="quickSend('Write a poem about hope')">✍️ Write a poem</button>
                 <button class="suggestion-chip" onclick="quickSend('Tell me an Islamic story')">📖 Islamic story</button>
-                <button class="suggestion-chip" onclick="quickSend('Explain AI in simple terms')">🤖 What is AI?</button>
-                <button class="suggestion-chip" onclick="quickSend('Write a motivational poem')">✍️ Write a poem</button>
                 <button class="suggestion-chip" onclick="quickSend('Give me study tips')">📚 Study tips</button>
             </div>
             <div class="input-wrapper">
@@ -484,36 +349,29 @@ I'm fast, free, and ready to help! 🚀</div>
     </div>
 
     <script>
-        // ==================== NAVIGATION ====================
         document.querySelectorAll('.nav-tab').forEach(tab => {
             tab.addEventListener('click', () => {
                 document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
-                document.getElementById('chatPanel').classList.toggle('hidden', tab.dataset.panel !==
-                    'chat');
-                document.getElementById('editorPanel').classList.toggle('hidden', tab.dataset.panel !==
-                    'editor');
+                document.getElementById('chatPanel').classList.toggle('hidden', tab.dataset.panel !== 'chat');
+                document.getElementById('editorPanel').classList.toggle('hidden', tab.dataset.panel !== 'editor');
             });
         });
 
-        // ==================== SMART AI RESPONSE SYSTEM ====================
         function generateSmartResponse(prompt) {
             const p = prompt.toLowerCase().trim();
 
-            // Islamic Knowledge
-            if (p.includes('islamic') || p.includes('islam') || p.includes('muslim') || p.includes('allah') || p
-                .includes('quran') || p.includes('prophet') || p.includes('muhammad') || p.includes('surah') || p
-                .includes('hadith')) {
-                if (p.includes('story')) {
-                    return "📖 **An Islamic Story: The Man and the Dog**\n\nOnce, the Prophet Muhammad (ﷺ) told his companions about a man who was walking in the desert and became very thirsty. He found a well, climbed down, and drank.\n\nWhen he came out, he saw a dog panting and licking the moist ground from extreme thirst. The man said, \"This dog is suffering from thirst just as I was.\"\n\nSo he climbed back down the well, filled his shoe with water, and gave it to the dog to drink.\n\nThe Prophet (ﷺ) said: \"Allah appreciated this deed and forgave the man's sins.\"\n\nThe companions asked: \"O Messenger of Allah, is there a reward for us in serving animals?\"\n\nHe replied: \"Yes, there is a reward for serving any living being.\" 🐕💧\n\n**Lesson:** Kindness to ALL creatures is rewarded by Allah. Every act of mercy matters.";
-                }
-                if (p.includes('prayer') || p.includes('salah') || p.includes('salat')) {
-                    return "🕌 **About Salah (Prayer)**\n\nSalah is the second pillar of Islam and the most important act of worship. Muslims pray 5 times daily:\n\n1. **Fajr** - Before dawn 🌅\n2. **Dhuhr** - Midday ☀️\n3. **Asr** - Afternoon 🌤️\n4. **Maghrib** - Just after sunset 🌇\n5. **Isha** - Night 🌙\n\nThe Prophet (ﷺ) said: \"The first matter that the slave will be brought to account for on the Day of Judgment is the prayer. If it is sound, then the rest of his deeds will be sound.\"\n\nPrayer connects us directly to Allah and brings peace to the heart. 🤲";
-                }
-                return "🕌 **Islamic Wisdom**\n\n\"Indeed, Allah does not change the condition of a people until they change what is in themselves.\" — Quran 13:11\n\nThe Prophet Muhammad (ﷺ) said: \"The best among you are those who learn the Quran and teach it.\" — Sahih Al-Bukhari\n\nIslam is a religion of peace, knowledge, and submission to the will of Allah. It teaches us to be honest, kind, patient, and generous.\n\n\"And We have not sent you, [O Muhammad], except as a mercy to the worlds.\" — Quran 21:107\n\nFeel free to ask me more about Islam! 🌙";
+            if (p.includes('joke') || p.includes('funny') || p.includes('laugh')) {
+                const jokes = [
+                    "😂 Why don't scientists trust atoms?\n\nBecause they make up everything! ⚛️",
+                    "😄 What do you call a computer that sings?\n\nA Dell! 🎤",
+                    "🤣 Why did the AI break up with the calculator?\n\nIt felt the relationship was too one-sided! 💔",
+                    "😆 Why do programmers prefer dark mode?\n\nBecause light attracts bugs! 🐛",
+                    "🙃 What's a computer's favorite snack?\n\nMicrochips! 🍪"
+                ];
+                return jokes[Math.floor(Math.random() * jokes.length)] + "\n\nWant another one? Just ask! 😄";
             }
 
-            // Poetry
             if (p.includes('poem') || p.includes('poetry') || p.includes('rhyme')) {
                 if (p.includes('hope') || p.includes('inspire') || p.includes('motivat')) {
                     return "✨ **A Poem of Hope**\n\nWhen darkness falls and lights grow dim,\nAnd hope seems just a fading whim,\nRemember dawn must break anew,\nWith golden rays to see you through.\n\nThe strongest trees withstand the storm,\nThe bravest hearts in pain transform.\nSo hold your ground, stand firm and true,\nThe universe believes in you.\n\nFor after every winter's chill,\nSpring blooms upon the quiet hill.\nAnd after every tear you weep,\nA stronger soul you get to keep. 🌅\n\n— JafarGPT";
@@ -524,102 +382,67 @@ I'm fast, free, and ready to help! 🚀</div>
                 return "✍️ **A Short Poem**\n\nIn silent moments, thoughts take flight,\nLike stars that pierce the velvet night.\nEach dream a seed, each hope a spark,\nThat guides us through the deepest dark.\n\nSo dream your dreams and let them grow,\nFor what you plant, the world will know.\n\n— JafarGPT";
             }
 
-            // AI / Technology
-            if (p.includes('ai') || p.includes('artificial intelligence') || p.includes('machine learning')) {
-                return "🤖 **What is Artificial Intelligence?**\n\nAI is like teaching computers to think and learn — similar to how humans do!\n\nThink of it as a smart system that can:\n\n📚 **Learn from Data** - AI studies millions of examples to find patterns\n🗣️ **Understand Language** - Like how I'm talking to you right now!\n👁️ **Recognize Images** - Identifying faces, objects, and scenes\n🎯 **Make Predictions** - Weather forecasting, recommendations, etc.\n\n**Types of AI:**\n• Narrow AI - Specialized in one task (like ChatGPT, Siri)\n• General AI - Human-like intelligence (still being researched)\n\nAI powers things like voice assistants, self-driving cars, medical diagnosis, and creative tools. It's transforming every industry!\n\nWant to know more about a specific area? 🚀";
+            if (p.includes('islamic') || p.includes('islam') || p.includes('muslim') || p.includes('allah') || p.includes('quran') || p.includes('prophet') || p.includes('muhammad') || p.includes('hadith')) {
+                if (p.includes('story')) {
+                    return "📖 **An Islamic Story: The Man and the Dog**\n\nOnce, the Prophet Muhammad (ﷺ) told his companions about a man walking in the desert who became very thirsty. He found a well, climbed down, and drank.\n\nWhen he came out, he saw a dog panting and licking the moist ground from extreme thirst. The man said, \"This dog is suffering just as I was.\"\n\nSo he climbed back down, filled his shoe with water, and gave it to the dog.\n\nThe Prophet (ﷺ) said: \"Allah appreciated this deed and forgave the man.\"\n\nThe companions asked: \"O Messenger of Allah, is there reward in serving animals?\"\n\nHe replied: \"Yes, there is reward for serving any living being.\" 🐕💧\n\n**Lesson:** Kindness to ALL creatures is rewarded by Allah.";
+                }
+                return "🕌 **Islamic Wisdom**\n\n\"Indeed, Allah does not change the condition of a people until they change what is in themselves.\" — Quran 13:11\n\nThe Prophet Muhammad (ﷺ) said: \"The best among you are those who learn the Quran and teach it.\" — Sahih Al-Bukhari\n\nIslam is a religion of peace, knowledge, and submission to Allah. It teaches honesty, kindness, patience, and generosity.\n\n\"And We have not sent you, [O Muhammad], except as a mercy to the worlds.\" — Quran 21:107\n\nFeel free to ask more about Islam! 🌙";
             }
 
-            if (p.includes('computer') || p.includes('how does') && (p.includes('work') || p.includes('function'))) {
-                return "💻 **How Computers Work**\n\nA computer works through four main functions:\n\n1. **Input** ⌨️ - Keyboard, mouse, touchscreen send data IN\n2. **Processing** 🧠 - The CPU (brain) processes instructions billions of times per second\n3. **Storage** 💾 - RAM (temporary) and hard drive (permanent) hold data\n4. **Output** 🖥️ - Screen, speakers, printer show results\n\nAt its core, a computer only understands 0s and 1s (binary). Everything you see — images, videos, text — is ultimately just combinations of these two numbers!\n\nThe CPU follows instructions from programs, performing calculations and moving data around at incredible speeds.\n\nIt's like a very fast, very obedient calculator that never gets tired! ⚡";
+            if (p.includes('study') || p.includes('learn') || p.includes('exam')) {
+                return "📚 **Effective Study Tips**\n\n1. **Pomodoro Technique** ⏱️ - Study 25 min, break 5 min\n2. **Active Recall** 🧠 - Test yourself instead of re-reading\n3. **Spaced Repetition** 📅 - Review at increasing intervals\n4. **Teach Someone** 🗣️ - Explaining to others solidifies learning\n5. **Clean Environment** 🧹 - Remove distractions\n6. **Sleep Well** 😴 - 7-8 hours is crucial for memory\n7. **Handwrite Notes** ✍️ - Better memory than typing\n8. **Stay Hydrated** 💧 - Dehydration reduces brain performance\n\nConsistency beats intensity. Study daily! 🎓";
             }
 
-            // Study Tips
-            if (p.includes('study') || p.includes('learn') || p.includes('exam') || p.includes('education')) {
-                return "📚 **Effective Study Tips**\n\n1. **Pomodoro Technique** ⏱️ - Study 25 min, break 5 min. Repeat 4x then take longer break\n\n2. **Active Recall** 🧠 - Test yourself instead of just re-reading. Use flashcards!\n\n3. **Spaced Repetition** 📅 - Review material at increasing intervals (1 day, 3 days, 1 week, 1 month)\n\n4. **Teach Someone** 🗣️ - Explaining concepts to others solidifies your understanding\n\n5. **Clean Environment** 🧹 - Organized space = organized mind. Remove distractions\n\n6. **Sleep Well** 😴 - Your brain consolidates memories during sleep. 7-8 hours is crucial\n\n7. **Handwrite Notes** ✍️ - Writing by hand improves memory better than typing\n\n8. **Stay Hydrated** 💧 - Dehydration reduces cognitive performance by up to 20%\n\n**Remember:** Consistency beats intensity. Study a little every day rather than cramming! 🎓";
+            if (p.includes('ai') || p.includes('artificial intelligence')) {
+                return "🤖 **What is AI?**\n\nAI is teaching computers to think and learn like humans!\n\nAI can:\n📚 **Learn from Data** - Find patterns in millions of examples\n🗣️ **Understand Language** - Like me talking to you now!\n👁️ **Recognize Images** - Identify faces and objects\n🎯 **Make Predictions** - Weather, recommendations, etc.\n\nAI powers voice assistants, self-driving cars, medical diagnosis, and creative tools. It's transforming every industry! 🚀";
             }
 
-            // Motivation
-            if (p.includes('motivat') || p.includes('inspire') || p.includes('encourage') || p.includes('quote')) {
+            if (p.includes('computer') || p.includes('how does') && p.includes('work')) {
+                return "💻 **How Computers Work**\n\n1. **Input** ⌨️ - Data enters via keyboard, mouse, touch\n2. **Processing** 🧠 - CPU processes billions of instructions/sec\n3. **Storage** 💾 - RAM (temporary) + Hard drive (permanent)\n4. **Output** 🖥️ - Screen, speakers show results\n\nComputers only understand 0s and 1s (binary). Everything you see is just combinations of these two numbers. It's like a super-fast calculator! ⚡";
+            }
+
+            if (p.includes('motivat') || p.includes('inspire') || p.includes('quote')) {
                 const quotes = [
-                    "💪 \"The only way to do great work is to love what you do.\" — Steve Jobs\n\nEvery expert was once a beginner. Every master was once a student. Keep going!",
-                    "🌟 \"Success is not final, failure is not fatal: it is the courage to continue that counts.\" — Winston Churchill\n\nYou are stronger than you think. Every challenge is shaping you.",
-                    "🚀 \"The future belongs to those who believe in the beauty of their dreams.\" — Eleanor Roosevelt\n\nDream big. Start small. Act now.",
+                    "💪 \"The only way to do great work is to love what you do.\" — Steve Jobs\n\nEvery expert was once a beginner. Keep going!",
+                    "🌟 \"Success is not final, failure is not fatal: it is the courage to continue that counts.\" — Winston Churchill\n\nYou are stronger than you think!",
+                    "🚀 \"The future belongs to those who believe in the beauty of their dreams.\" — Eleanor Roosevelt\n\nDream big. Start small. Act now."
                 ];
                 return quotes[Math.floor(Math.random() * quotes.length)];
             }
 
-            // Jokes
-            if (p.includes('joke') || p.includes('funny') || p.includes('laugh') || p.includes('humor')) {
-                const jokes = [
-                    "😂 Why don't scientists trust atoms?\n\nBecause they make up everything! ⚛️",
-                    "😄 What do you call a computer that sings?\n\nA Dell! 🎤",
-                    "🤣 Why did the AI break up with the calculator?\n\nIt felt the relationship was too one-sided! 💔",
-                    "😆 What's a programmer's favorite place?\n\nThe Java-nese coffee shop! ☕",
-                ];
-                return jokes[Math.floor(Math.random() * jokes.length)] + "\n\nWant another one? Just ask! 😄";
+            if (p.match(/^(hi|hello|hey|salaam|assalam|yo|sup|good morning|good evening)/)) {
+                return "Wa Alaikum As-Salaam! 👋\n\nI'm JafarGPT! I can help with:\n💬 Chatting\n📖 Islamic Knowledge\n✍️ Writing poems & stories\n📚 Learning & study tips\n💡 Motivation & advice\n😂 Jokes & fun\n\nWhat would you like to explore? 😊";
             }
 
-            // Greetings
-            if (p.match(/^(hi|hello|hey|salaam|assalam|yo|sup|good morning|good evening|good afternoon)/)) {
-                return "Wa Alaikum As-Salaam! 👋\n\nI'm JafarGPT, your AI assistant. I can help with:\n\n💬 **Chatting** - Ask me anything!\n📖 **Islamic Knowledge** - Quran, Hadith, stories\n✍️ **Writing** - Poems, essays, creative content\n📚 **Learning** - Explanations on any topic\n💡 **Advice** - Study tips, motivation, life guidance\n\nWhat would you like to explore today? 😊";
+            if (p.includes('meaning of life') || p.includes('purpose')) {
+                return "🌍 **On the Meaning of Life**\n\n🕌 **Islamic View**: \"I did not create jinn and mankind except to worship Me.\" — Quran 51:56\n\n🧠 **Philosophy**: Socrates said, \"The unexamined life is not worth living.\"\n\n💛 **Human Connection**: Many find meaning in love, relationships, and service to others.\n\n✨ You define your purpose through passions, values, and the impact you make.\n\nWhat do YOU think gives life meaning?";
             }
 
-            // Meaning of life / Philosophy
-            if (p.includes('meaning of life') || p.includes('purpose') || p.includes('why are we here')) {
-                return "🌍 **On the Meaning of Life**\n\nThroughout history, humans have asked this profound question. Different perspectives offer different answers:\n\n🕌 **Islamic View**: \"And I did not create the jinn and mankind except to worship Me.\" — Quran 51:56. Life is a test, and our purpose is to know and worship Allah while doing good deeds.\n\n🧠 **Philosophical View**: Socrates said, \"The unexamined life is not worth living.\" Purpose comes from self-reflection and the pursuit of wisdom.\n\n💛 **Human Connection**: Many find meaning in love, relationships, and service to others. Viktor Frankl wrote, \"Life is never made unbearable by circumstances, but only by lack of meaning and purpose.\"\n\n✨ **Create Your Meaning**: You define your purpose through your passions, values, and the impact you make on others.\n\nWhat do YOU think gives life meaning?";
+            if (p.includes('health') || p.includes('fitness') || p.includes('exercise') || p.includes('diet')) {
+                return "💪 **Health Tips**\n\n1. Stay Hydrated 💧 - 8 glasses daily\n2. Move Daily 🏃 - 30 min walk\n3. Balanced Diet 🥗 - Proteins, veggies, fruits\n4. Sleep 7-8 hours 😴\n5. Reduce Sugar 🍬\n6. Practice Gratitude 🧘\n\nThe Prophet (ﷺ) said: \"The strong believer is better than the weak believer.\"\n\nYour body is a trust. Take care of it! 🌿";
             }
 
-            // Health / Fitness
-            if (p.includes('health') || p.includes('fitness') || p.includes('exercise') || p.includes('diet') || p
-                .includes('workout')) {
-                return "💪 **Health & Fitness Tips**\n\n1. **Stay Hydrated** 💧 - Drink 8 glasses of water daily\n2. **Move Daily** 🏃 - 30 minutes of walking makes a huge difference\n3. **Balanced Diet** 🥗 - Include proteins, vegetables, fruits, and whole grains\n4. **Sleep Well** 😴 - 7-8 hours for optimal health\n5. **Reduce Sugar** 🍬 - Cut processed sugar for better energy levels\n6. **Mental Health** 🧘 - Meditation, prayer, and gratitude practice reduce stress\n7. **Consistency** 📅 - Small daily habits beat occasional intense efforts\n\nThe Prophet Muhammad (ﷺ) said: \"The strong believer is better and more beloved to Allah than the weak believer.\" — Sahih Muslim\n\nYour body is an amanah (trust). Take care of it! 🌿";
-            }
+            if (p.includes('time')) return '⏰ Time is precious. The Prophet (ﷺ) said: "Take advantage of five before five: your youth before old age, health before sickness, wealth before poverty, free time before busyness, and life before death."';
+            if (p.includes('friend')) return '🤝 Good friends are like stars — you may not always see them, but you know they\'re there. Surround yourself with those who remind you of Allah and bring out your best.';
+            if (p.includes('happy') || p.includes('happiness')) return '😊 Happiness comes from within! Practice gratitude daily. Studies show grateful people are 25% happier. Write down 3 things you\'re grateful for every day!';
+            if (p.includes('sad')) return '💙 It\'s okay to feel sad. "Verily, with hardship comes ease." — Quran 94:6. Every storm passes. Make dua, talk to someone, and be kind to yourself.';
+            if (p.includes('success')) return '🏆 True success is living with purpose, being content, and earning Allah\'s pleasure. Define success on your own terms!';
+            if (p.includes('food')) return '🍽️ The Prophet (ﷺ) taught moderation: "A human fills no vessel worse than the stomach. A few mouthfuls are sufficient." Eat halal, eat healthy, eat moderately.';
+            if (p.includes('travel')) return '✈️ Travel broadens the mind! The Quran says: "Travel through the land and observe how He began creation." — Quran 29:20';
 
-            // Math
-            if (p.match(/[\d+\-*/]/) && (p.includes('+') || p.includes('-') || p.includes('*') || p.includes('x') || p
-                    .includes('÷') || p.includes('/') || p.includes('calculate') || p.includes('math'))) {
+            if (p.match(/[\d+\-*/]/) && p.match(/[+\-*/x÷]/)) {
                 try {
                     const cleaned = p.replace(/[^0-9+\-*/.()]/g, '').replace(/x/gi, '*').replace(/÷/g, '/');
-                    if (cleaned && /[\d+\-*/.()]{3,}/.test(cleaned)) {
+                    if (cleaned && cleaned.length > 2) {
                         const result = eval(cleaned);
-                        return `🧮 **Calculation Result**\n\n${cleaned} = **${result}**\n\nIs there anything else you'd like me to calculate?`;
+                        return `🧮 **Calculation**\n\n${cleaned} = **${result}**`;
                     }
-                } catch (e) {}
+                } catch(e) {}
             }
 
-            // Default intelligent response
-            const topics = {
-                'time': '⏰ Time is a precious gift. The Prophet (ﷺ) said: "Take advantage of five before five: your youth before your old age, your health before your sickness, your wealth before your poverty, your free time before your preoccupation, and your life before your death."',
-                'friend': '🤝 Friendship is a blessing. Surround yourself with people who remind you of Allah, encourage your growth, and bring out the best in you. Good friends are like stars — you may not always see them, but you know they\'re there.',
-                'happy': '😊 Happiness comes from within! Gratitude is the key. Studies show that people who practice daily gratitude are 25% happier. Try writing down 3 things you\'re grateful for every day!',
-                'sad': '💙 It\'s okay to feel sad sometimes. Remember: "Verily, with hardship comes ease." — Quran 94:6. Every storm passes. Talk to someone you trust, make dua, and be kind to yourself.',
-                'food': '🍽️ Food is a blessing from Allah. The Prophet (ﷺ) taught us to eat in moderation: "A human being fills no vessel worse than his stomach. It is sufficient for a human being to eat a few mouthfuls to keep his spine straight."',
-                'travel': '✈️ Travel broadens the mind! The Quran encourages us to travel and observe: "Say, [O Muhammad], Travel through the land and observe how He began creation." — Quran 29:20',
-                'success': '🏆 Success is not just about money or fame. True success is living a life of purpose, being content with what you have, and earning the pleasure of Allah. Define success on your own terms!',
-            };
-
-            for (const [keyword, response] of Object.entries(topics)) {
-                if (p.includes(keyword)) return response;
-            }
-
-            // Fallback - intelligent and helpful
-            return `Thanks for asking about "${prompt}"!
-
-I'm JafarGPT, designed to give sharp, helpful responses on many topics. Here's what I can help with:
-
-📖 **Islamic Knowledge** - Quran, Hadith, stories, and guidance
-✍️ **Creative Writing** - Poems, stories, and creative content
-📚 **Learning** - Science, history, technology explained simply
-💡 **Life Advice** - Motivation, study tips, personal growth
-😂 **Fun** - Jokes, riddles, and interesting facts
-🧮 **Calculations** - Simple math problems
-
-Just ask me anything specific and I'll give you a detailed answer! 
-
-What would you like to know more about? 😊`;
+            return `Thanks for asking: "${prompt}"\n\nI'm JafarGPT! I can help with:\n\n📖 Islamic Knowledge\n✍️ Poems & Creative Writing\n📚 Study Tips & Learning\n💡 Motivation & Life Advice\n😂 Jokes & Fun Facts\n💻 Tech Explanations\n🧮 Math Calculations\n\nTry asking something specific like "Tell me a joke", "Write a poem", or "Give me study tips"! 😊`;
         }
 
-        // ==================== CHAT FUNCTIONS ====================
         function quickSend(text) {
             document.getElementById('userInput').value = text;
             sendMessage();
@@ -633,21 +456,12 @@ What would you like to know more about? 😊`;
             input.style.height = 'auto';
             document.getElementById('suggestions').classList.add('hidden');
             document.getElementById('sendBtn').disabled = true;
-
-            // Add user message
             addMessage('user', text);
-
-            // Show typing indicator
             const typingId = showTyping();
-
-            // Simulate thinking delay for natural feel
             await new Promise(r => setTimeout(r, 300 + Math.random() * 700));
-
-            // Remove typing, add AI response
             removeTyping(typingId);
             const response = generateSmartResponse(text);
             addMessage('ai', response);
-
             document.getElementById('sendBtn').disabled = false;
             document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
         }
@@ -655,15 +469,8 @@ What would you like to know more about? 😊`;
         function addMessage(role, content) {
             const div = document.createElement('div');
             div.className = `message ${role}`;
-            const avatarIcon = role === 'user' ? 'fa-user' : 'fa-robot';
-            div.innerHTML = `
-            <div class="avatar"><i class="fas ${avatarIcon}"></i></div>
-            <div class="msg-content">${content.replace(/\n/g, '<br>')}</div>
-            ${role === 'ai' ? `
-            <div class="msg-actions">
-              <button onclick="copyMsg(this)" title="Copy"><i class="fas fa-copy"></i> Copy</button>
-            </div>` : ''}
-          `;
+            const icon = role === 'user' ? 'fa-user' : 'fa-robot';
+            div.innerHTML = `<div class="avatar"><i class="fas ${icon}"></i></div><div class="msg-content">${content.replace(/\n/g, '<br>')}</div>${role === 'ai' ? '<div class="msg-actions"><button onclick="copyMsg(this)"><i class="fas fa-copy"></i> Copy</button></div>' : ''}`;
             document.getElementById('chatArea').appendChild(div);
             document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
         }
@@ -673,19 +480,12 @@ What would you like to know more about? 😊`;
             const div = document.createElement('div');
             div.className = 'message ai';
             div.id = id;
-            div.innerHTML = `
-            <div class="avatar"><i class="fas fa-robot"></i></div>
-            <div class="msg-content"><div class="typing-indicator"><span></span><span></span><span></span></div></div>
-          `;
+            div.innerHTML = `<div class="avatar"><i class="fas fa-robot"></i></div><div class="msg-content"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
             document.getElementById('chatArea').appendChild(div);
-            document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
             return id;
         }
 
-        function removeTyping(id) {
-            const el = document.getElementById(id);
-            if (el) el.remove();
-        }
+        function removeTyping(id) { const el = document.getElementById(id); if(el) el.remove(); }
 
         function copyMsg(btn) {
             const content = btn.closest('.message').querySelector('.msg-content').innerText;
@@ -695,12 +495,11 @@ What would you like to know more about? 😊`;
             });
         }
 
-        // ==================== IMAGE EDITOR ====================
+        // Image Editor
         let originalImage = null;
-
         function handleImageUpload(e) {
             const file = e.target.files[0];
-            if (!file) return;
+            if(!file) return;
             const reader = new FileReader();
             reader.onload = function(ev) {
                 originalImage = new Image();
@@ -714,9 +513,8 @@ What would you like to know more about? 😊`;
             };
             reader.readAsDataURL(file);
         }
-
         function applyFilter() {
-            if (!originalImage) return;
+            if(!originalImage) return;
             const filter = document.getElementById('filterSelect').value;
             const brightness = document.getElementById('brightness').value;
             const contrast = document.getElementById('contrast').value;
@@ -729,82 +527,69 @@ What would you like to know more about? 😊`;
             canvas.height = originalImage.height;
             const ctx = canvas.getContext('2d');
             let filterStr = '';
-            if (filter === 'grayscale') filterStr += 'grayscale(100%) ';
-            if (filter === 'sepia') filterStr += 'sepia(100%) ';
-            if (filter === 'invert') filterStr += 'invert(100%) ';
-            if (filter === 'blur') filterStr += 'blur(3px) ';
+            if(filter==='grayscale') filterStr += 'grayscale(100%) ';
+            if(filter==='sepia') filterStr += 'sepia(100%) ';
+            if(filter==='invert') filterStr += 'invert(100%) ';
+            if(filter==='blur') filterStr += 'blur(3px) ';
             filterStr += `brightness(${brightness}%) contrast(${contrast}%)`;
             ctx.filter = filterStr;
-            ctx.drawImage(originalImage, 0, 0);
-            if (text) {
+            ctx.drawImage(originalImage,0,0);
+            if(text) {
                 ctx.filter = 'none';
-                ctx.font = `bold ${Math.max(20, originalImage.width / 12)}px Inter, sans-serif`;
+                ctx.font = `bold ${Math.max(20,originalImage.width/12)}px Inter,sans-serif`;
                 ctx.fillStyle = color;
                 ctx.textAlign = 'center';
                 ctx.strokeStyle = 'rgba(0,0,0,0.5)';
                 ctx.lineWidth = 3;
-                ctx.strokeText(text, canvas.width / 2, canvas.height - 40);
-                ctx.fillText(text, canvas.width / 2, canvas.height - 40);
+                ctx.strokeText(text,canvas.width/2,canvas.height-40);
+                ctx.fillText(text,canvas.width/2,canvas.height-40);
             }
             document.getElementById('editorImage').src = canvas.toDataURL('image/png');
         }
-
         function resetEditorSettings() {
-            document.getElementById('filterSelect').value = 'none';
-            document.getElementById('brightness').value = 100;
-            document.getElementById('contrast').value = 100;
-            document.getElementById('overlayText').value = '';
-            document.getElementById('textColor').value = '#ffffff';
-            document.getElementById('brightnessVal').textContent = '100';
-            document.getElementById('contrastVal').textContent = '100';
+            document.getElementById('filterSelect').value='none';
+            document.getElementById('brightness').value=100;
+            document.getElementById('contrast').value=100;
+            document.getElementById('overlayText').value='';
+            document.getElementById('textColor').value='#ffffff';
+            document.getElementById('brightnessVal').textContent='100';
+            document.getElementById('contrastVal').textContent='100';
             applyFilter();
         }
-
         function resetEditor() {
-            document.getElementById('uploadZone').style.display = '';
+            document.getElementById('uploadZone').style.display='';
             document.getElementById('editorWorkspace').classList.remove('active');
-            originalImage = null;
-            document.getElementById('imageInput').value = '';
-            document.getElementById('editorImage').src = '';
+            originalImage=null;
+            document.getElementById('imageInput').value='';
+            document.getElementById('editorImage').src='';
         }
-
         function downloadImage() {
             const img = document.getElementById('editorImage');
-            if (!img.src || img.src === window.location.href) {
-                alert('No image to download!');
-                return;
-            }
+            if(!img.src || img.src===window.location.href) { alert('No image!'); return; }
             const link = document.createElement('a');
-            link.download = 'jafargpt-edited-image.png';
-            link.href = img.src;
+            link.download='jafargpt-image.png';
+            link.href=img.src;
             link.click();
         }
-
-        // Drag and drop
-        const uploadZone = document.getElementById('uploadZone');
-        uploadZone.addEventListener('dragover', (e) => { e.preventDefault();
-            uploadZone.style.borderColor = 'var(--primary)'; });
-        uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = 'var(--border)'; });
-        uploadZone.addEventListener('drop', (e) => {
+        const uz = document.getElementById('uploadZone');
+        uz.addEventListener('dragover',e=>{e.preventDefault();uz.style.borderColor='var(--primary)';});
+        uz.addEventListener('dragleave',()=>{uz.style.borderColor='var(--border)';});
+        uz.addEventListener('drop',e=>{
             e.preventDefault();
-            uploadZone.style.borderColor = 'var(--border)';
+            uz.style.borderColor='var(--border)';
             const file = e.dataTransfer.files[0];
-            if (file && file.type.startsWith('image/')) {
+            if(file && file.type.startsWith('image/')) {
                 const dt = new DataTransfer();
                 dt.items.add(file);
                 document.getElementById('imageInput').files = dt.files;
-                handleImageUpload({ target: { files: dt.files } });
+                handleImageUpload({target:{files:dt.files}});
             }
         });
-
-        // Auto-resize textarea
-        document.getElementById('userInput').addEventListener('input', function() {
-            this.style.height = 'auto';
-            this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+        document.getElementById('userInput').addEventListener('input',function(){
+            this.style.height='auto';
+            this.style.height=Math.min(this.scrollHeight,150)+'px';
         });
-
-        console.log('🚀 JafarGPT Ready - No API Key Needed!');
-        console.log('💬 Chat | 🖼️ Image Editor | ⚡ Instant Responses');
+        console.log('🚀 JafarGPT Ready! ⚡ Instant Responses!');
     </script>
 </body>
 </html>
